@@ -1,0 +1,26 @@
+# Локальные настройки и секреты
+.env
+.env.*
+!.env.example
+
+# Данные и логи
+/events.db
+/events.db-*
+*.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Локальные инструменты
+.claude/settings.local.json
+claude_start.bat
+.idea/
+.vscode/
+
+# Операционные системы
+.DS_Store
+Thumbs.db
+Desktop.ini
