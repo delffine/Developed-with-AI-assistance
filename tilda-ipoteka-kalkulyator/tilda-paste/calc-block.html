@@ -1,0 +1,616 @@
+﻿<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
+
+<style>
+#sp-calc-root {
+  --bg:#ffffff;
+  --surface:#f4f6ec;
+  --ink:#292828;
+  --muted:#6c6e60;
+  --line:#e6e9da;
+  --accent:#a1c527;
+  --accent-ink:#5c7d00;
+  --soft:#f2f7d9;
+  --soft-line:#d9e8a8;
+  --btn-ink:#1c2410;
+  --card-bg:#22281a;
+  --card-bg2:#2b3320;
+  --card-ink:#f2f5e6;
+  --card-muted:#b7bfa0;
+  --card-line:#3a4429;
+  --lime:#a1c527;
+  --lime-ink:#1c2410;
+  --amber:#b9791f;
+  --font:'Onest',-apple-system,'Segoe UI',Arial,sans-serif;
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) {
+    --bg:#151810;
+    --surface:#1c2113;
+    --ink:#eef1e2;
+    --muted:#a2a991;
+    --line:#2c3320;
+    --accent-ink:#c6dd66;
+    --soft:#232d0f;
+    --soft-line:#3a4a1a;
+    --card-bg:#232a19;
+    --card-bg2:#2b3420;
+    --card-line:#39442a;
+    --amber:#e8a13c;
+    color-scheme:dark;
+  }
+}
+#sp-calc-root {
+  --bg:#151810;
+  --surface:#1c2113;
+  --ink:#eef1e2;
+  --muted:#a2a991;
+  --line:#2c3320;
+  --accent-ink:#c6dd66;
+  --soft:#232d0f;
+  --soft-line:#3a4a1a;
+  --card-bg:#232a19;
+  --card-bg2:#2b3420;
+  --card-line:#39442a;
+  --amber:#e8a13c;
+  color-scheme:dark;
+}
+#sp-calc-root .calc-section {
+  padding-block:56px 64px;
+}
+#sp-calc-root .calc-grid {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,420px);
+  gap:32px;
+  align-items:start;
+}
+#sp-calc-root .card {
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:28px;
+}
+#sp-calc-root .card h2 {
+  margin:0 0 4px;
+  font-size:24px;
+  font-weight:800;
+  letter-spacing:-.01em;
+}
+#sp-calc-root .card .sub {
+  margin:0 0 24px;
+  font-size:14px;
+  color:var(--muted);
+}
+#sp-calc-root .field {
+  margin-bottom:22px;
+}
+#sp-calc-root .field-head {
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:10px;
+}
+#sp-calc-root .field-label {
+  font-size:15px;
+  font-weight:700;
+}
+#sp-calc-root .field-note {
+  font-size:13px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+#sp-calc-root .field-row {
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+#sp-calc-root .field input[type=text] {
+  width:100%;
+  min-width:0;
+  font-family:var(--font);
+  font-size:17px;
+  font-weight:700;
+  color:var(--ink);
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:11px 14px;
+  font-variant-numeric:tabular-nums;
+}
+#sp-calc-root .field input[type=text]:focus {
+  outline:2px solid var(--accent);
+  outline-offset:1px;
+  border-color:var(--accent);
+}
+#sp-calc-root input[type=range] {
+  -webkit-appearance:none;
+  appearance:none;
+  width:100%;
+  height:34px;
+  background:transparent;
+  cursor:pointer;
+  margin:0;
+}
+#sp-calc-root input[type=range]::-webkit-slider-runnable-track {
+  height:6px;
+  border-radius:999px;
+  background:var(--line);
+}
+#sp-calc-root input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance:none;
+  appearance:none;
+  width:22px;
+  height:22px;
+  margin-top:-8px;
+  border-radius:50%;
+  background:var(--accent);
+  border:3px solid var(--bg);
+  box-shadow:0 1px 4px rgba(0,0,0,.25);
+}
+#sp-calc-root input[type=range]:focus-visible::-webkit-slider-thumb {
+  outline:2px solid var(--accent-ink);
+  outline-offset:2px;
+}
+#sp-calc-root input[type=range]::-moz-range-track {
+  height:6px;
+  border-radius:999px;
+  background:var(--line);
+}
+#sp-calc-root input[type=range]::-moz-range-thumb {
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  background:var(--accent);
+  border:3px solid var(--bg);
+  box-shadow:0 1px 4px rgba(0,0,0,.25);
+}
+#sp-calc-root .scale {
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:2px;
+  font-variant-numeric:tabular-nums;
+}
+#sp-calc-root .segments {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+}
+#sp-calc-root .segments button {
+  font-family:var(--font);
+  font-size:14px;
+  font-weight:700;
+  padding:10px 4px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s;
+}
+#sp-calc-root .segments button[aria-pressed=true] {
+  background:var(--accent);
+  border-color:var(--accent);
+  color:var(--lime-ink);
+}
+#sp-calc-root .kids-hint {
+  margin-top:10px;
+  font-size:13px;
+  line-height:1.5;
+  color:var(--muted);
+}
+#sp-calc-root .rate-line {
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+#sp-calc-root .rate-line input[type=text] {
+  max-width:110px;
+  text-align:center;
+}
+#sp-calc-root .chip {
+  font-size:12.5px;
+  font-weight:600;
+  border:1px dashed var(--soft-line);
+  background:var(--soft);
+  color:var(--accent-ink);
+  border-radius:999px;
+  padding:4px 10px;
+  white-space:nowrap;
+}
+#sp-calc-root .result {
+  background:var(--card-bg);
+  color:var(--card-ink);
+  border-radius:var(--radius);
+  padding:28px;
+  border:1px solid var(--card-line);
+  position:sticky;
+  top:88px;
+}
+#sp-calc-root .result-label {
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--card-muted);
+}
+#sp-calc-root .payment {
+  font-size:clamp(34px,4.5vw,44px);
+  font-weight:800;
+  letter-spacing:-.02em;
+  line-height:1.1;
+  margin:6px 0 2px;
+  color:var(--lime);
+  font-variant-numeric:tabular-nums;
+  text-wrap:balance;
+}
+#sp-calc-root .payment-note {
+  font-size:13px;
+  color:var(--card-muted);
+  margin:0 0 18px;
+}
+#sp-calc-root .dossier {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px 18px;
+  margin:18px 0 0;
+  padding-top:18px;
+  border-top:1px solid var(--card-line);
+}
+#sp-calc-root .dossier dt {
+  font-size:12.5px;
+  color:var(--card-muted);
+  margin:0;
+}
+#sp-calc-root .dossier dd {
+  margin:2px 0 0;
+  font-size:17px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+#sp-calc-root .compare {
+  margin-top:18px;
+  padding-top:18px;
+  border-top:1px solid var(--card-line);
+  display:flex;
+  gap:12px;
+  align-items:stretch;
+}
+#sp-calc-root .compare-cell {
+  flex:1;
+  min-width:0;
+  background:var(--card-bg2);
+  border-radius:12px;
+  padding:12px 14px;
+}
+#sp-calc-root .compare-cell .t {
+  font-size:12px;
+  color:var(--card-muted);
+  font-weight:600;
+  letter-spacing:.02em;
+}
+#sp-calc-root .compare-cell .v {
+  font-size:19px;
+  font-weight:800;
+  margin-top:2px;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+#sp-calc-root .save {
+  margin-top:14px;
+  font-size:13.5px;
+  line-height:1.5;
+  color:var(--card-muted);
+}
+#sp-calc-root .cta {
+  margin-top:22px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  align-items:center;
+}
+#sp-calc-root .btn {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-family:var(--font);
+  font-size:15.5px;
+  font-weight:800;
+  text-decoration:none;
+  border:none;
+  cursor:pointer;
+  border-radius:12px;
+  padding:13px 22px;
+  background:var(--accent);
+  color:var(--lime-ink);
+  transition:filter .15s,transform .15s;
+}
+#sp-calc-root .btn-ghost {
+  display:inline-flex;
+  align-items:center;
+  font-size:14.5px;
+  font-weight:600;
+  text-decoration:none;
+  color:var(--card-ink);
+  padding:12px 4px;
+  border-bottom:1px solid var(--card-line);
+}
+#sp-calc-root .disclaimer {
+  margin:14px 0 0;
+  font-size:12px;
+  line-height:1.5;
+  color:var(--card-muted);
+}
+</style>
+
+<div id="sp-calc-root">
+<section class="calc-section" id="calc">
+  <div class="wrap">
+    <div class="calc-grid">
+
+      <div class="card">
+        <h2>ÐšÐ°Ð»ÑŒÐºÑƒÐ»ÑÑ‚Ð¾Ñ€ Ð¸Ð¿Ð¾Ñ‚ÐµÐºÐ¸</h2>
+        <p class="sub">Ð”Ð²Ð¸Ð³Ð°Ð¹Ñ‚Ðµ Ð¿Ð¾Ð»Ð·ÑƒÐ½ÐºÐ¸ â€” Ð¿Ð»Ð°Ñ‚Ñ‘Ð¶ Ð¿ÐµÑ€ÐµÑÑ‡Ð¸Ñ‚Ñ‹Ð²Ð°ÐµÑ‚ÑÑ Ð¼Ð³Ð½Ð¾Ð²ÐµÐ½Ð½Ð¾. Ð¡Ñ‚Ð°Ð²ÐºÐ° Ð¿Ð¾Ð´ÑÑ‚Ð°Ð²Ð»ÑÐµÑ‚ÑÑ Ð¿Ð¾ Ð¿Ñ€Ð¾Ð³Ñ€Ð°Ð¼Ð¼Ðµ Â«Ð¡ÐµÐ¼ÐµÐ¹Ð½Ð°Ñ Ð¸Ð¿Ð¾Ñ‚ÐµÐºÐ°Â», Ð¿Ñ€Ð¸ Ð½ÐµÐ¾Ð±Ñ…Ð¾Ð´Ð¸Ð¼Ð¾ÑÑ‚Ð¸ Ð¿Ð¾Ð¿Ñ€Ð°Ð²ÑŒÑ‚Ðµ ÐµÑ‘ Ð²Ñ€ÑƒÑ‡Ð½ÑƒÑŽ.</p>
+
+        <div class="field">
+          <div class="field-head">
+            <label class="field-label" for="f-price">Ð¡Ñ‚Ð¾Ð¸Ð¼Ð¾ÑÑ‚ÑŒ Ð´Ð¾Ð¼Ð°</label>
+            <span class="field-note" id="price-out">6 500 000 â‚½</span>
+          </div>
+          <div class="field-row">
+            <input type="range" id="f-price" min="2000000" max="15000000" step="100000" value="6500000" aria-label="Ð¡Ñ‚Ð¾Ð¸Ð¼Ð¾ÑÑ‚ÑŒ Ð´Ð¾Ð¼Ð°">
+          </div>
+          <div class="scale"><span>2 Ð¼Ð»Ð½</span><span>15 Ð¼Ð»Ð½</span></div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label class="field-label" for="f-down">ÐŸÐµÑ€Ð²Ð¾Ð½Ð°Ñ‡Ð°Ð»ÑŒÐ½Ñ‹Ð¹ Ð²Ð·Ð½Ð¾Ñ</label>
+            <span class="field-note" id="down-out">1 300 000 â‚½ Â· 20%</span>
+          </div>
+          <div class="field-row">
+            <input type="range" id="f-down" min="0" max="80" step="1" value="20" aria-label="ÐŸÐµÑ€Ð²Ð¾Ð½Ð°Ñ‡Ð°Ð»ÑŒÐ½Ñ‹Ð¹ Ð²Ð·Ð½Ð¾Ñ, Ð¿Ñ€Ð¾Ñ†ÐµÐ½Ñ‚Ð¾Ð²">
+          </div>
+          <div class="scale"><span>0%</span><span>80%</span></div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label class="field-label" for="f-term">Ð¡Ñ€Ð¾Ðº ÐºÑ€ÐµÐ´Ð¸Ñ‚Ð°</label>
+            <span class="field-note" id="term-out">30 Ð»ÐµÑ‚</span>
+          </div>
+          <div class="field-row">
+            <input type="range" id="f-term" min="3" max="30" step="1" value="30" aria-label="Ð¡Ñ€Ð¾Ðº ÐºÑ€ÐµÐ´Ð¸Ñ‚Ð°, Ð»ÐµÑ‚">
+          </div>
+          <div class="scale"><span>3 Ð³Ð¾Ð´Ð°</span><span>30 Ð»ÐµÑ‚</span></div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span class="field-label">ÐšÐ¾Ð»Ð¸Ñ‡ÐµÑÑ‚Ð²Ð¾ Ð´ÐµÑ‚ÐµÐ¹</span>
+          </div>
+          <div class="segments" role="group" aria-label="ÐšÐ¾Ð»Ð¸Ñ‡ÐµÑÑ‚Ð²Ð¾ Ð´ÐµÑ‚ÐµÐ¹">
+            <button type="button" data-kids="0" aria-pressed="false">ÐÐµÑ‚</button>
+            <button type="button" data-kids="1" aria-pressed="false">1</button>
+            <button type="button" data-kids="2" aria-pressed="true">2</button>
+            <button type="button" data-kids="3" aria-pressed="false">3+</button>
+          </div>
+          <p class="kids-hint" id="kids-hint">Ð¡ÐµÐ¼ÐµÐ¹Ð½Ð°Ñ Ð¸Ð¿Ð¾Ñ‚ÐµÐºÐ°: Ð´ÐµÐ¹ÑÑ‚Ð²ÑƒÐµÑ‚ ÑÑ‚Ð°Ð²ÐºÐ° <b>6%</b>. Ð¡ 2027 Ð³Ð¾Ð´Ð° Ð´Ð»Ñ ÑÐµÐ¼ÑŒÐ¸ Ñ Ð´Ð²ÑƒÐ¼Ñ Ð´ÐµÑ‚ÑŒÐ¼Ð¸ ÑÑ‚Ð°Ð²ÐºÐ° ÑÐ¾Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑÑ.</p>
+        </div>
+
+        <div class="field" style="margin-bottom:4px">
+          <div class="field-head">
+            <label class="field-label" for="f-rate">Ð¡Ñ‚Ð°Ð²ÐºÐ°, % Ð³Ð¾Ð´Ð¾Ð²Ñ‹Ñ…</label>
+            <span class="chip" id="rate-chip" hidden>Ð¡ÐµÐ¼ÐµÐ¹Ð½Ð°Ñ Ð¸Ð¿Ð¾Ñ‚ÐµÐºÐ° Â· 6%</span>
+          </div>
+          <div class="rate-line">
+            <input type="text" id="f-rate" inputmode="decimal" value="6" aria-label="Ð¡Ñ‚Ð°Ð²ÐºÐ°, Ð¿Ñ€Ð¾Ñ†ÐµÐ½Ñ‚Ð¾Ð² Ð³Ð¾Ð´Ð¾Ð²Ñ‹Ñ…">
+            <span class="field-note" style="font-size:13px">ÐœÐ¾Ð¶Ð½Ð¾ Ð²Ð²ÐµÑÑ‚Ð¸ ÑÐ²Ð¾ÑŽ â€” Ð½Ð°Ð¿Ñ€Ð¸Ð¼ÐµÑ€, ÑÑ‚Ð°Ð²ÐºÑƒ Ð²Ð°ÑˆÐµÐ³Ð¾ Ð±Ð°Ð½ÐºÐ°</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="result" aria-live="polite">
+        <p class="result-label">Ð•Ð¶ÐµÐ¼ÐµÑÑÑ‡Ð½Ñ‹Ð¹ Ð¿Ð»Ð°Ñ‚Ñ‘Ð¶</p>
+        <p class="payment" id="r-payment">31 177 â‚½</p>
+        <p class="payment-note">Ð¿Ð¾ ÑÑ‚Ð°Ð²ÐºÐµ <span id="r-rate">6%</span> Â· Ð°Ð½Ð½ÑƒÐ¸Ñ‚ÐµÑ‚</p>
+
+        <dl class="dossier">
+          <div><dt>Ð¡ÑƒÐ¼Ð¼Ð° ÐºÑ€ÐµÐ´Ð¸Ñ‚Ð°</dt><dd id="r-loan">5 200 000 â‚½</dd></div>
+          <div><dt>ÐŸÐµÑ€Ð²Ð¾Ð½Ð°Ñ‡Ð°Ð»ÑŒÐ½Ñ‹Ð¹ Ð²Ð·Ð½Ð¾Ñ</dt><dd id="r-down">1 300 000 â‚½</dd></div>
+          <div><dt>ÐŸÐµÑ€ÐµÐ¿Ð»Ð°Ñ‚Ð° Ð·Ð° ÑÑ€Ð¾Ðº</dt><dd id="r-over">6 023 586 â‚½</dd></div>
+          <div><dt>Ð ÐµÐºÐ¾Ð¼ÐµÐ½Ð´ÑƒÐµÐ¼Ñ‹Ð¹ Ð´Ð¾Ñ…Ð¾Ð´</dt><dd id="r-income">77 942 â‚½</dd></div>
+        </dl>
+
+        <div class="compare" id="compare" hidden>
+          <div class="compare-cell now">
+            <div class="t">Ð¡ÐµÐ¹Ñ‡Ð°Ñ Â· Ð´Ð¾ 2027</div>
+            <div class="v" id="r-now">31 177 â‚½</div>
+          </div>
+          <div class="compare-cell after">
+            <div class="t">ÐŸÐ¾ÑÐ»Ðµ 2027</div>
+            <div class="v" id="r-after">31 177 â‚½</div>
+          </div>
+        </div>
+        <p class="save" id="r-save" hidden>Ð”Ð»Ñ Ð²Ð°ÑˆÐµÐ¹ ÑÐµÐ¼ÑŒÐ¸ Ð¿Ð»Ð°Ñ‚Ñ‘Ð¶ <b>Ð½Ðµ Ð¸Ð·Ð¼ÐµÐ½Ð¸Ñ‚ÑÑ</b> â€” ÑƒÑÐ»Ð¾Ð²Ð¸Ñ ÑÐ¾Ñ…Ñ€Ð°Ð½ÑÑŽÑ‚ÑÑ, Ð½Ð¾ Ð¿Ñ€Ð¾Ð³Ñ€Ð°Ð¼Ð¼Ð° ÑÑ‚Ð°Ð½ÐµÑ‚ ÑÑ‚Ñ€Ð¾Ð¶Ðµ Ð¿Ð¾ ÑÑ‚Ñ€ÑƒÐºÑ‚ÑƒÑ€Ðµ.</p>
+
+        <div class="cta">
+          <a class="btn" href="tel:+78464361010">Ð—Ð°ÐºÐ°Ð·Ð°Ñ‚ÑŒ Ð·Ð²Ð¾Ð½Ð¾Ðº</a>
+          <a class="btn-ghost" href="#steps">ÐšÐ°Ðº Ð¾Ñ„Ð¾Ñ€Ð¼Ð¸Ñ‚ÑŒ â†’</a>
+        </div>
+        <p class="disclaimer">Ð Ð°ÑÑ‡Ñ‘Ñ‚ Ð¿Ñ€ÐµÐ´Ð²Ð°Ñ€Ð¸Ñ‚ÐµÐ»ÑŒÐ½Ñ‹Ð¹ Ð¸ Ð½Ðµ ÑÐ²Ð»ÑÐµÑ‚ÑÑ Ð¾Ñ„ÐµÑ€Ñ‚Ð¾Ð¹. Ð¢Ð¾Ñ‡Ð½Ñ‹Ðµ ÑƒÑÐ»Ð¾Ð²Ð¸Ñ Ð¾Ð¿Ñ€ÐµÐ´ÐµÐ»ÑÐµÑ‚ Ð±Ð°Ð½Ðº Ð¿Ñ€Ð¸ Ð¾Ð´Ð¾Ð±Ñ€ÐµÐ½Ð¸Ð¸ Ð·Ð°ÑÐ²ÐºÐ¸.</p>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+</div>
+<script>
+
+(function(){
+  "use strict";
+
+  var priceEl = document.getElementById("f-price");
+  var downEl  = document.getElementById("f-down");
+  var termEl  = document.getElementById("f-term");
+  var rateEl  = document.getElementById("f-rate");
+  var kidsBtns = Array.prototype.slice.call(document.querySelectorAll(".segments button"));
+
+  var priceOut = document.getElementById("price-out");
+  var downOut  = document.getElementById("down-out");
+  var termOut  = document.getElementById("term-out");
+  var kidsHint = document.getElementById("kids-hint");
+  var rateChip = document.getElementById("rate-chip");
+
+  var rPayment = document.getElementById("r-payment");
+  var rRate    = document.getElementById("r-rate");
+  var rLoan    = document.getElementById("r-loan");
+  var rDown    = document.getElementById("r-down");
+  var rOver    = document.getElementById("r-over");
+  var rIncome  = document.getElementById("r-income");
+  var rNow     = document.getElementById("r-now");
+  var rAfter   = document.getElementById("r-after");
+  var rSave    = document.getElementById("r-save");
+  var compare  = document.getElementById("compare");
+
+  // Ð¡Ñ‚Ð°Ð²ÐºÐ¸ ÑÐµÐ¼ÐµÐ¹Ð½Ð¾Ð¹ Ð¸Ð¿Ð¾Ñ‚ÐµÐºÐ¸: ÑÐµÐ¹Ñ‡Ð°Ñ Ð¸ Ð¿Ð¾ Ð¿Ñ€Ð°Ð²Ð¸Ð»Ð°Ð¼ 2027 Ð³Ð¾Ð´Ð° (Ð´Ð»Ñ 1 Ñ€ÐµÐ±Ñ‘Ð½ÐºÐ° Ð±ÐµÑ€Ñ‘Ð¼ Ð²ÐµÑ€Ñ… Ð¿Ð»Ð°Ð½Ð¸Ñ€Ð¾Ð²Ð°Ð²ÑˆÐ¸Ñ…ÑÑ 10â€“12% â†’ 12%)
+  var RATE_NOW = 6;
+  var RATE_2027 = { 0: null, 1: 12, 2: 6, 3: 4 };
+  var KIDS = 2;            // Ð²Ñ‹Ð±Ñ€Ð°Ð½Ð½Ñ‹Ð¹ ÑÐµÐ³Ð¼ÐµÐ½Ñ‚ Ð´ÐµÑ‚ÐµÐ¹
+  var rateCustom = false;  // Ð¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÐµÐ»ÑŒ Ð²Ñ€ÑƒÑ‡Ð½ÑƒÑŽ Ð¿Ð¾Ð¼ÐµÐ½ÑÐ» ÑÑ‚Ð°Ð²ÐºÑƒ
+
+  function fmt(n){
+    return Math.round(n).toLocaleString("ru-RU") + " â‚½";
+  }
+  function pluralYears(n){
+    var forms = ["Ð³Ð¾Ð´","Ð³Ð¾Ð´Ð°","Ð»ÐµÑ‚"];
+    var n100 = n % 100, n10 = n % 10;
+    if (n100 >= 11 && n100 <= 14) return forms[2];
+    if (n10 === 1) return forms[0];
+    if (n10 >= 2 && n10 <= 4) return forms[1];
+    return forms[2];
+  }
+  function annuity(loan, ratePct, years){
+    var i = ratePct / 100 / 12;
+    var n = years * 12;
+    if (loan <= 0) return 0;
+    if (i <= 0) return loan / n;
+    var k = Math.pow(1 + i, n);
+    return loan * i * k / (k - 1);
+  }
+  function parseRate(v){
+    var x = parseFloat(String(v).replace(",", "."));
+    if (isNaN(x) || x <= 0) return null;
+    return Math.min(x, 50);
+  }
+
+  function update(){
+    var price = parseInt(priceEl.value, 10);
+    var downPct = parseInt(downEl.value, 10);
+    var years = parseInt(termEl.value, 10);
+    var down = price * downPct / 100;
+    var loan = Math.max(price - down, 0);
+    var rate = parseRate(rateEl.value);
+
+    priceOut.textContent = fmt(price);
+    downOut.textContent = fmt(down) + " Â· " + downPct + "%";
+    termOut.textContent = years + " " + pluralYears(years);
+
+    // Ð¡Ñ‚Ð°Ð²ÐºÐ° Ð¿Ð¾ ÑÐµÐ³Ð¼ÐµÐ½Ñ‚Ñƒ Ð´ÐµÑ‚ÐµÐ¹, Ð¿Ð¾ÐºÐ° Ð¿Ð¾Ð»ÑŒÐ·Ð¾Ð²Ð°Ñ‚ÐµÐ»ÑŒ Ð½Ðµ Ð¿Ñ€Ð°Ð²Ð¸Ð» Ð¿Ð¾Ð»Ðµ Ð²Ñ€ÑƒÑ‡Ð½ÑƒÑŽ
+    if (!rateCustom && document.activeElement !== rateEl){
+      rateEl.value = RATE_NOW;
+      rate = RATE_NOW;
+    }
+    if (rate === null){ rate = RATE_NOW; }
+
+    var chipOn = !rateCustom || rate === RATE_NOW;
+    rateChip.hidden = !chipOn;
+    rateChip.textContent = "Ð¡ÐµÐ¼ÐµÐ¹Ð½Ð°Ñ Ð¸Ð¿Ð¾Ñ‚ÐµÐºÐ° Â· " + (rateCustom ? rate : RATE_NOW) + "%";
+
+    var pay = annuity(loan, rate, years);
+    rPayment.textContent = fmt(pay);
+    rRate.textContent = (rate === Math.round(rate) ? rate : rate.toFixed(1)) + "%";
+    rLoan.textContent = fmt(loan);
+    rDown.textContent = fmt(down);
+
+    var total = pay * years * 12;
+    rOver.textContent = fmt(Math.max(total - loan, 0));
+    rIncome.textContent = fmt(pay * 2.5);
+
+    // Ð¡Ñ€Ð°Ð²Ð½ÐµÐ½Ð¸Ðµ Â«ÑÐµÐ¹Ñ‡Ð°Ñ vs 2027Â»
+    var after = RATE_2027[KIDS];
+    if (after !== null && !rateCustom){
+      compare.hidden = false;
+      var payNow = annuity(loan, RATE_NOW, years);
+      var payAfter = annuity(loan, after, years);
+      rNow.textContent = fmt(payNow);
+      rAfter.textContent = fmt(payAfter);
+      if (payAfter > payNow){
+        rSave.hidden = false;
+        rSave.innerHTML = "Ð•ÑÐ»Ð¸ Ð¾Ñ„Ð¾Ñ€Ð¼Ð¸Ñ‚ÑŒ ÑÐµÐ¹Ñ‡Ð°Ñ, Ð° Ð½Ðµ Ð¿Ð¾ÑÐ»Ðµ 2027 Ð³Ð¾Ð´Ð°, Ð²Ñ‹ <b>ÑÑÐºÐ¾Ð½Ð¾Ð¼Ð¸Ñ‚Ðµ " +
+          fmt((payAfter - payNow) * years * 12) + "</b> Ð·Ð° Ð²ÐµÑÑŒ ÑÑ€Ð¾Ðº (" +
+          fmt(payAfter - payNow) + " Ð² Ð¼ÐµÑÑÑ†).";
+      } else if (payAfter < payNow){
+        rSave.hidden = false;
+        rSave.innerHTML = "Ð¡ 2027 Ð³Ð¾Ð´Ð° Ð´Ð»Ñ Ð²Ð°ÑˆÐµÐ¹ ÑÐµÐ¼ÑŒÐ¸ ÑÑ‚Ð°Ð²ÐºÐ° Ð±ÑƒÐ´ÐµÑ‚ Ð½Ð¸Ð¶Ðµ â€” Ð½Ð¾ Ð·Ð° Ð¾ÑÑ‚Ð°Ð²ÑˆÐ¸ÐµÑÑ Ð´Ð¾ 2027 Ð³Ð¾Ð´Ñ‹ Ð²Ñ‹ Ð²ÑÑ‘ Ñ€Ð°Ð²Ð½Ð¾ Ð¿Ð»Ð°Ñ‚Ð¸Ñ‚Ðµ Ð¿Ð¾ 6%, Ñ‚Ð°Ðº Ñ‡Ñ‚Ð¾ <b>Ð²Ñ‹Ð³Ð¾Ð´Ð½ÐµÐµ Ð½Ðµ Ð¾Ñ‚ÐºÐ»Ð°Ð´Ñ‹Ð²Ð°Ñ‚ÑŒ</b> Ð¿Ð¾ÐºÑƒÐ¿ÐºÑƒ.";
+      } else {
+        rSave.hidden = false;
+        rSave.innerHTML = "Ð”Ð»Ñ Ð²Ð°ÑˆÐµÐ¹ ÑÐµÐ¼ÑŒÐ¸ Ð¿Ð»Ð°Ñ‚Ñ‘Ð¶ <b>Ð½Ðµ Ð¸Ð·Ð¼ÐµÐ½Ð¸Ñ‚ÑÑ</b> â€” ÑƒÑÐ»Ð¾Ð²Ð¸Ñ ÑÐ¾Ñ…Ñ€Ð°Ð½ÑÑŽÑ‚ÑÑ, Ð½Ð¾ Ð¿Ñ€Ð¾Ð³Ñ€Ð°Ð¼Ð¼Ð° ÑÑ‚Ð°Ð½ÐµÑ‚ ÑÑ‚Ñ€Ð¾Ð¶Ðµ Ð¿Ð¾ ÑÑ‚Ñ€ÑƒÐºÑ‚ÑƒÑ€Ðµ.";
+      }
+    } else if (rateCustom){
+      compare.hidden = false;
+      var payCustom = annuity(loan, rate, years);
+      var payNow2 = annuity(loan, RATE_NOW, years);
+      rNow.textContent = fmt(payNow2);
+      rAfter.textContent = fmt(payCustom);
+      rSave.hidden = false;
+      rSave.innerHTML = "Ð¡Ð»ÐµÐ²Ð° â€” Ð¿Ð»Ð°Ñ‚Ñ‘Ð¶ Ð¿Ð¾ ÑÐµÐ¼ÐµÐ¹Ð½Ð¾Ð¹ Ð¸Ð¿Ð¾Ñ‚ÐµÐºÐµ Ð¿Ð¾Ð´ 6%, ÑÐ¿Ñ€Ð°Ð²Ð° â€” Ð¿Ð¾ Ð²Ð°ÑˆÐµÐ¹ ÑÑ‚Ð°Ð²ÐºÐµ <b>" + rate + "%</b>.";
+    } else {
+      compare.hidden = true;
+      rSave.hidden = true;
+    }
+  }
+
+  var HINTS = {
+    0: "Ð‘ÐµÐ· Ð´ÐµÑ‚ÐµÐ¹ ÑÐµÐ¼ÐµÐ¹Ð½Ð°Ñ Ð¸Ð¿Ð¾Ñ‚ÐµÐºÐ° Ð½ÐµÐ´Ð¾ÑÑ‚ÑƒÐ¿Ð½Ð° â€” Ð²Ð°Ð¼ Ð¿Ð¾Ð´Ð¾Ð¹Ð´Ñ‘Ñ‚ Ð¸Ð¿Ð¾Ñ‚ÐµÐºÐ° Ñ Ð³Ð¾ÑÐ¿Ð¾Ð´Ð´ÐµÑ€Ð¶ÐºÐ¾Ð¹ Ð¸Ð»Ð¸ Ñ€Ñ‹Ð½Ð¾Ñ‡Ð½Ð°Ñ. Ð¡ 2027 Ð³Ð¾Ð´Ð° Ð¿Ñ€Ð°Ð²Ð¸Ð»Ð° Ð¿Ñ€Ð¾Ð³Ñ€Ð°Ð¼Ð¼Ñ‹ Ð½Ðµ Ð¸Ð·Ð¼ÐµÐ½ÑÑ‚ ÑÑ‚Ñƒ ÑÐ¸Ñ‚ÑƒÐ°Ñ†Ð¸ÑŽ.",
+    1: "Ð¡ÐµÐ¼ÐµÐ¹Ð½Ð°Ñ Ð¸Ð¿Ð¾Ñ‚ÐµÐºÐ°: ÑÐµÐ¹Ñ‡Ð°Ñ Ð´ÐµÐ¹ÑÑ‚Ð²ÑƒÐµÑ‚ ÑÑ‚Ð°Ð²ÐºÐ° <b>6%</b>. Ð¡ 2027 Ð³Ð¾Ð´Ð° Ð´Ð»Ñ ÑÐµÐ¼ÐµÐ¹ Ñ Ð¾Ð´Ð½Ð¸Ð¼ Ñ€ÐµÐ±Ñ‘Ð½ÐºÐ¾Ð¼ â€” <b>10â€“12%</b>: Ð¾Ñ„Ð¾Ñ€Ð¼Ð»ÑÐ¹Ñ‚Ðµ Ð´Ð¾ ÐºÐ¾Ð½Ñ†Ð° 2026 Ð³Ð¾Ð´Ð°.",
+    2: "Ð¡ÐµÐ¼ÐµÐ¹Ð½Ð°Ñ Ð¸Ð¿Ð¾Ñ‚ÐµÐºÐ°: Ð´ÐµÐ¹ÑÑ‚Ð²ÑƒÐµÑ‚ ÑÑ‚Ð°Ð²ÐºÐ° <b>6%</b>. Ð¡ 2027 Ð³Ð¾Ð´Ð° Ð´Ð»Ñ ÑÐµÐ¼ÑŒÐ¸ Ñ Ð´Ð²ÑƒÐ¼Ñ Ð´ÐµÑ‚ÑŒÐ¼Ð¸ ÑÑ‚Ð°Ð²ÐºÐ° <b>ÑÐ¾Ñ…Ñ€Ð°Ð½Ð¸Ñ‚ÑÑ</b>.",
+    3: "Ð¡ÐµÐ¼ÐµÐ¹Ð½Ð°Ñ Ð¸Ð¿Ð¾Ñ‚ÐµÐºÐ°: ÑÐµÐ¹Ñ‡Ð°Ñ Ð´ÐµÐ¹ÑÑ‚Ð²ÑƒÐµÑ‚ ÑÑ‚Ð°Ð²ÐºÐ° <b>6%</b>. Ð¡ 2027 Ð³Ð¾Ð´Ð° Ð´Ð»Ñ ÑÐµÐ¼ÐµÐ¹ Ñ Ñ‚Ñ€ÐµÐ¼Ñ Ð¸ Ð±Ð¾Ð»ÐµÐµ Ð´ÐµÑ‚ÑŒÐ¼Ð¸ â€” <b>Ð¾ÐºÐ¾Ð»Ð¾ 4%</b>."
+  };
+
+  kidsBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      kidsBtns.forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", "true");
+      KIDS = parseInt(btn.dataset.kids, 10);
+      kidsHint.innerHTML = HINTS[KIDS];
+      if (!rateCustom){
+        rateEl.value = RATE_NOW;
+      }
+      update();
+    });
+  });
+
+  [priceEl, downEl, termEl].forEach(function(el){
+    el.addEventListener("input", update);
+  });
+
+  rateEl.addEventListener("input", function(){
+    rateCustom = parseRate(rateEl.value) !== null && parseRate(rateEl.value) !== RATE_NOW;
+    update();
+  });
+  rateEl.addEventListener("blur", function(){
+    var r = parseRate(rateEl.value);
+    rateEl.value = r === null ? RATE_NOW : r;
+    if (r === null){ rateCustom = false; }
+    update();
+  });
+
+  update();
+})();
+
+</script>

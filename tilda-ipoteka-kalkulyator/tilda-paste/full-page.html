@@ -1,0 +1,1167 @@
+﻿<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
+
+<style>
+/* Дизайн-план: светлая страница с салатовым акцентом сайта Саушкин Парк (#a1c527),
+   гротеск Onest (ближайший свободный аналог фирменного Mediator), тёмная карточка
+   результатов как единственный сильный контрастный блок. */
+:root{
+  --bg:#ffffff;
+  --surface:#f4f6ec;
+  --ink:#292828;
+  --muted:#6c6e60;
+  --line:#e6e9da;
+  --accent:#a1c527;
+  --accent-ink:#5c7d00;
+  --soft:#f2f7d9;
+  --soft-line:#d9e8a8;
+  --btn-ink:#1c2410;
+  --card-bg:#22281a;
+  --card-bg2:#2b3320;
+  --card-ink:#f2f5e6;
+  --card-muted:#b7bfa0;
+  --card-line:#3a4429;
+  --lime:#a1c527;
+  --lime-ink:#1c2410;
+  --amber:#b9791f;
+  --font:'Onest',-apple-system,'Segoe UI',Arial,sans-serif;
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#151810;
+    --surface:#1c2113;
+    --ink:#eef1e2;
+    --muted:#a2a991;
+    --line:#2c3320;
+    --accent-ink:#c6dd66;
+    --soft:#232d0f;
+    --soft-line:#3a4a1a;
+    --card-bg:#232a19;
+    --card-bg2:#2b3420;
+    --card-line:#39442a;
+    --amber:#e8a13c;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#151810;
+  --surface:#1c2113;
+  --ink:#eef1e2;
+  --muted:#a2a991;
+  --line:#2c3320;
+  --accent-ink:#c6dd66;
+  --soft:#232d0f;
+  --soft-line:#3a4a1a;
+  --card-bg:#232a19;
+  --card-bg2:#2b3420;
+  --card-line:#39442a;
+  --amber:#e8a13c;
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+html{scroll-padding-top:84px}
+@media (prefers-reduced-motion: no-preference){ html{scroll-behavior:smooth} }
+body{
+  margin:0;
+  font-family:var(--font);
+  font-size:16px;
+  line-height:1.6;
+  color:var(--ink);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0 0 auto;
+  height:env(safe-area-inset-top,0px);
+  z-index:10;
+  background:var(--bg);
+}
+img{max-width:100%}
+[hidden]{display:none!important}
+a{color:var(--accent-ink)}
+
+.wrap{
+  max-width:1120px;
+  margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+}
+.wrap--wide{
+  max-width:1340px;
+}
+
+/* ---------- Шапка ---------- */
+.header{
+  position:sticky;
+  top:env(safe-area-inset-top,0px);
+  z-index:9;
+  background:var(--bg);
+  border-bottom:1px solid var(--line);
+}
+.header-in{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  min-height:64px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:800;
+  font-size:17px;
+  letter-spacing:.02em;
+  text-decoration:none;
+  color:var(--ink);
+  white-space:nowrap;
+}
+.logo-mark{
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  background:var(--accent);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:none;
+}
+.logo-mark svg{width:20px;height:20px;display:block}
+.nav{
+  display:flex;
+  gap:18px;
+  margin-left:auto;
+  font-size:14px;
+  font-weight:500;
+  min-width:0;
+}
+.nav a{
+  text-decoration:none;
+  color:var(--ink);
+  white-space:nowrap;
+}
+.nav a:hover{color:var(--accent-ink)}
+.header-phone{
+  font-weight:700;
+  font-size:15px;
+  text-decoration:none;
+  color:var(--ink);
+  white-space:nowrap;
+}
+.header-phone:hover{color:var(--accent-ink)}
+
+/* ---------- Герой ---------- */
+.hero{
+  background:linear-gradient(180deg,var(--soft) 0%,var(--bg) 100%);
+  border-bottom:1px solid var(--soft-line);
+}
+.hero-in{
+  padding-block:64px 56px;
+}
+.eyebrow{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  background:var(--bg);
+  border:1px solid var(--soft-line);
+  color:var(--accent-ink);
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:6px 14px;
+  border-radius:999px;
+}
+.hero h1{
+  font-size:clamp(30px,5vw,52px);
+  line-height:1.08;
+  font-weight:800;
+  letter-spacing:-.015em;
+  margin:18px 0 0;
+  text-wrap:balance;
+  max-width:21ch;
+}
+.hero h1 em{
+  font-style:normal;
+  color:var(--accent-ink);
+}
+.hero p.lead{
+  margin:16px 0 0;
+  font-size:clamp(16px,2vw,19px);
+  color:var(--muted);
+  max-width:56ch;
+}
+.hero-facts{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:28px;
+  padding:0;
+  list-style:none;
+}
+.hero-facts li{
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:9px 14px;
+  font-size:14px;
+  font-weight:500;
+}
+.hero-facts b{color:var(--accent-ink);font-weight:800}
+
+/* ---------- Сетка калькулятора ---------- */
+.calc-section{
+  padding-block:56px 64px;
+}
+.calc-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,420px);
+  gap:32px;
+  align-items:start;
+}
+@media (max-width:940px){
+  .calc-grid{grid-template-columns:minmax(0,1fr);gap:24px}
+}
+
+.card{
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:28px;
+}
+.card h2{
+  margin:0 0 4px;
+  font-size:24px;
+  font-weight:800;
+  letter-spacing:-.01em;
+}
+.card .sub{
+  margin:0 0 24px;
+  font-size:14px;
+  color:var(--muted);
+}
+.field{
+  margin-bottom:22px;
+}
+.field-head{
+  display:flex;
+  align-items:baseline;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:10px;
+}
+.field-label{
+  font-size:15px;
+  font-weight:700;
+}
+.field-note{
+  font-size:13px;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.field-row{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+.field input[type=text]{
+  width:100%;
+  min-width:0;
+  font-family:var(--font);
+  font-size:17px;
+  font-weight:700;
+  color:var(--ink);
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:11px 14px;
+  font-variant-numeric:tabular-nums;
+}
+.field input[type=text]:focus{
+  outline:2px solid var(--accent);
+  outline-offset:1px;
+  border-color:var(--accent);
+}
+input[type=range]{
+  -webkit-appearance:none;
+  appearance:none;
+  width:100%;
+  height:34px;
+  background:transparent;
+  cursor:pointer;
+  margin:0;
+}
+input[type=range]:focus{outline:none}
+input[type=range]::-webkit-slider-runnable-track{
+  height:6px;
+  border-radius:999px;
+  background:var(--line);
+}
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  appearance:none;
+  width:22px;
+  height:22px;
+  margin-top:-8px;
+  border-radius:50%;
+  background:var(--accent);
+  border:3px solid var(--bg);
+  box-shadow:0 1px 4px rgba(0,0,0,.25);
+}
+input[type=range]:focus-visible::-webkit-slider-thumb{
+  outline:2px solid var(--accent-ink);
+  outline-offset:2px;
+}
+input[type=range]::-moz-range-track{
+  height:6px;
+  border-radius:999px;
+  background:var(--line);
+}
+input[type=range]::-moz-range-thumb{
+  width:16px;
+  height:16px;
+  border-radius:50%;
+  background:var(--accent);
+  border:3px solid var(--bg);
+  box-shadow:0 1px 4px rgba(0,0,0,.25);
+}
+.scale{
+  display:flex;
+  justify-content:space-between;
+  font-size:12px;
+  color:var(--muted);
+  margin-top:2px;
+  font-variant-numeric:tabular-nums;
+}
+
+/* Сегмент «дети» */
+.segments{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:8px;
+}
+.segments button{
+  font-family:var(--font);
+  font-size:14px;
+  font-weight:700;
+  padding:10px 4px;
+  border-radius:12px;
+  border:1px solid var(--line);
+  background:var(--surface);
+  color:var(--ink);
+  cursor:pointer;
+  transition:background .15s,border-color .15s,color .15s;
+}
+.segments button:hover{border-color:var(--accent)}
+.segments button[aria-pressed=true]{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:var(--lime-ink);
+}
+.kids-hint{
+  margin-top:10px;
+  font-size:13px;
+  line-height:1.5;
+  color:var(--muted);
+}
+.kids-hint b{color:var(--accent-ink);font-weight:700}
+
+/* Ставка */
+.rate-line{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.rate-line input[type=text]{
+  max-width:110px;
+  text-align:center;
+}
+.chip{
+  font-size:12.5px;
+  font-weight:600;
+  border:1px dashed var(--soft-line);
+  background:var(--soft);
+  color:var(--accent-ink);
+  border-radius:999px;
+  padding:4px 10px;
+  white-space:nowrap;
+}
+.chip::before{content:"✔ ";font-size:11px}
+
+/* ---------- Карточка результата ---------- */
+.result{
+  background:var(--card-bg);
+  color:var(--card-ink);
+  border-radius:var(--radius);
+  padding:28px;
+  border:1px solid var(--card-line);
+  position:sticky;
+  top:88px;
+}
+@media (max-width:940px){
+  .result{position:static}
+}
+.result-label{
+  font-size:12.5px;
+  font-weight:700;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--card-muted);
+}
+.payment{
+  font-size:clamp(34px,4.5vw,44px);
+  font-weight:800;
+  letter-spacing:-.02em;
+  line-height:1.1;
+  margin:6px 0 2px;
+  color:var(--lime);
+  font-variant-numeric:tabular-nums;
+  text-wrap:balance;
+}
+.payment-note{
+  font-size:13px;
+  color:var(--card-muted);
+  margin:0 0 18px;
+}
+.dossier{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px 18px;
+  margin:18px 0 0;
+  padding-top:18px;
+  border-top:1px solid var(--card-line);
+}
+.dossier dt{
+  font-size:12.5px;
+  color:var(--card-muted);
+  margin:0;
+}
+.dossier dd{
+  margin:2px 0 0;
+  font-size:17px;
+  font-weight:700;
+  font-variant-numeric:tabular-nums;
+}
+.compare{
+  margin-top:18px;
+  padding-top:18px;
+  border-top:1px solid var(--card-line);
+  display:flex;
+  gap:12px;
+  align-items:stretch;
+}
+.compare-cell{
+  flex:1;
+  min-width:0;
+  background:var(--card-bg2);
+  border-radius:12px;
+  padding:12px 14px;
+}
+.compare-cell .t{
+  font-size:12px;
+  color:var(--card-muted);
+  font-weight:600;
+  letter-spacing:.02em;
+}
+.compare-cell .v{
+  font-size:19px;
+  font-weight:800;
+  margin-top:2px;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+.compare-cell.now .v{color:var(--lime)}
+.compare-cell.after .v{color:var(--amber)}
+.save{
+  margin-top:14px;
+  font-size:13.5px;
+  line-height:1.5;
+  color:var(--card-muted);
+}
+.save b{color:var(--lime);font-weight:800;font-variant-numeric:tabular-nums}
+.cta{
+  margin-top:22px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  align-items:center;
+}
+.btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  font-family:var(--font);
+  font-size:15.5px;
+  font-weight:800;
+  text-decoration:none;
+  border:none;
+  cursor:pointer;
+  border-radius:12px;
+  padding:13px 22px;
+  background:var(--accent);
+  color:var(--lime-ink);
+  transition:filter .15s,transform .15s;
+}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(1px)}
+.btn-ghost{
+  display:inline-flex;
+  align-items:center;
+  font-size:14.5px;
+  font-weight:600;
+  text-decoration:none;
+  color:var(--card-ink);
+  padding:12px 4px;
+  border-bottom:1px solid var(--card-line);
+}
+.btn-ghost:hover{color:var(--lime)}
+.disclaimer{
+  margin:14px 0 0;
+  font-size:12px;
+  line-height:1.5;
+  color:var(--card-muted);
+}
+
+/* ---------- Секции условий ---------- */
+.section{
+  padding-block:56px;
+}
+.section.alt{background:var(--surface)}
+.section-head{
+  max-width:60ch;
+  margin-bottom:32px;
+}
+.section-head h2{
+  margin:0;
+  font-size:clamp(24px,3.4vw,34px);
+  font-weight:800;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+}
+.section-head p{
+  margin:10px 0 0;
+  color:var(--muted);
+  font-size:16px;
+}
+
+/* Таблица ставок */
+.rate-table{
+  width:100%;
+  border-collapse:collapse;
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  overflow:hidden;
+}
+.rate-table-wrap{overflow-x:auto}
+.rate-table th,.rate-table td{
+  text-align:left;
+  padding:14px 18px;
+  border-bottom:1px solid var(--line);
+  font-size:15px;
+}
+.rate-table th{
+  font-size:12.5px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--muted);
+  font-weight:700;
+  background:var(--surface);
+}
+.rate-table tr:last-child td{border-bottom:none}
+.rate-table td b{
+  font-weight:800;
+  font-variant-numeric:tabular-nums;
+}
+.rate-now{color:var(--accent-ink)}
+.rate-2027{color:var(--amber)}
+.badge{
+  display:inline-block;
+  font-size:12px;
+  font-weight:700;
+  border-radius:999px;
+  padding:3px 10px;
+  background:var(--soft);
+  border:1px solid var(--soft-line);
+  color:var(--accent-ink);
+  white-space:nowrap;
+}
+.badge.warn{
+  background:transparent;
+  border-color:var(--amber);
+  color:var(--amber);
+}
+
+/* Правила 2027 */
+.rules{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:16px;
+  list-style:none;
+  margin:0;
+  padding:0;
+}
+.rules li{
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:20px;
+  font-size:14.5px;
+  line-height:1.55;
+  min-width:0;
+  overflow-wrap:break-word;
+}
+.rules .r-title{
+  position:relative;
+  padding-left:34px;
+  font-weight:800;
+  font-size:15.5px;
+  margin-bottom:6px;
+}
+.rules .r-ico{
+  position:absolute;
+  left:0;
+  top:-1px;
+  width:26px;
+  height:26px;
+  border-radius:8px;
+  background:var(--soft);
+  color:var(--accent-ink);
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  font-size:13px;
+}
+
+/* Шаги */
+.steps{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+  gap:16px;
+  list-style:none;
+  margin:0;
+  padding:0;
+  counter-reset:step;
+}
+.steps li{
+  counter-increment:step;
+  background:var(--bg);
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:22px 20px 20px;
+  position:relative;
+}
+.steps li::before{
+  content:counter(step);
+  position:absolute;
+  top:-13px;
+  left:20px;
+  width:28px;
+  height:28px;
+  border-radius:9px;
+  background:var(--accent);
+  color:var(--lime-ink);
+  font-weight:800;
+  font-size:14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.steps h3{
+  margin:8px 0 6px;
+  font-size:16.5px;
+  font-weight:800;
+}
+.steps p{
+  margin:0;
+  font-size:14px;
+  color:var(--muted);
+  line-height:1.55;
+}
+
+/* Финальный CTA */
+.final{
+  background:linear-gradient(180deg,var(--bg) 0%,var(--soft) 100%);
+  border-top:1px solid var(--soft-line);
+}
+.final-in{
+  padding-block:64px 72px;
+  text-align:center;
+}
+.final h2{
+  margin:0 auto;
+  max-width:22ch;
+  font-size:clamp(26px,4vw,40px);
+  font-weight:800;
+  letter-spacing:-.015em;
+  text-wrap:balance;
+}
+.final p{
+  margin:14px auto 0;
+  max-width:52ch;
+  color:var(--muted);
+  font-size:16.5px;
+}
+.final .phone{
+  display:inline-block;
+  margin-top:26px;
+  font-size:clamp(22px,3.5vw,30px);
+  font-weight:800;
+  color:var(--ink);
+  text-decoration:none;
+  letter-spacing:.01em;
+  font-variant-numeric:tabular-nums;
+}
+.final .phone:hover{color:var(--accent-ink)}
+.final .btn{margin-top:22px}
+
+/* ---------- Футер ---------- */
+.footer{
+  background:var(--card-bg);
+  color:var(--card-muted);
+  border-top:1px solid var(--card-line);
+}
+.footer-in{
+  padding-block:36px;
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px 32px;
+  align-items:center;
+  justify-content:space-between;
+  font-size:13.5px;
+}
+.footer .logo{color:var(--card-ink)}
+.footer a{color:var(--card-muted);text-decoration:none}
+.footer a:hover{color:var(--lime)}
+
+@media (max-width:1060px){
+  .header-in{flex-wrap:wrap;padding-block:10px;gap:8px 16px}
+  .nav{order:3;width:100%;overflow-x:auto;margin-left:0;padding-bottom:2px;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .header-phone{margin-left:auto}
+}
+@media (max-width:640px){
+  .card{padding:20px}
+  .result{padding:20px}
+  .dossier{grid-template-columns:1fr}
+  .logo{font-size:15px}
+  .logo-mark{width:30px;height:30px}
+  .header-phone{font-size:13.5px}
+  .rate-table th,.rate-table td{padding:11px 12px;font-size:13.5px}
+  .compare{flex-direction:column}
+  .final .phone{white-space:normal}
+}
+</style>
+
+<header class="header">
+  <div class="wrap wrap--wide header-in">
+    <a class="logo" href="#top">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 11.5 12 4l8 7.5" stroke="#1c2410" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 11v8h11v-8" stroke="#1c2410" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      САУШКИН ПАРК
+    </a>
+    <nav class="nav">
+      <a href="#calc">Калькулятор</a>
+      <a href="#rates">Ставки</a>
+      <a href="#rules-2027">Изменения 2027</a>
+      <a href="#steps">Как оформить</a>
+    </nav>
+    <a class="header-phone" href="tel:+78464361010">8 (8464) 36-10-10</a>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="wrap hero-in">
+    <span class="eyebrow">Семейная ипотека · ставка от 6%</span>
+    <h1>Дуплекс в <em>Саушкин Парке</em> — в ипотеку без лишних шагов</h1>
+    <p class="lead">Готовые дома 147&nbsp;м² на участке 4&nbsp;сотки, введённые в эксплуатацию. Посчитайте свой ежемесячный платёж по программе «Семейная ипотека» — и сравните с условиями, которые вступят в силу с&nbsp;2027&nbsp;года.</p>
+    <ul class="hero-facts">
+      <li>Дома <b>введены в эксплуатацию</b></li>
+      <li>Первый взнос <b>от 20%</b></li>
+      <li>Срок <b>до 30 лет</b></li>
+      <li>Ставка <b>от 6% годовых</b></li>
+    </ul>
+  </div>
+</section>
+
+<main>
+<section class="calc-section" id="calc">
+  <div class="wrap">
+    <div class="calc-grid">
+
+      <div class="card">
+        <h2>Калькулятор ипотеки</h2>
+        <p class="sub">Двигайте ползунки — платёж пересчитывается мгновенно. Ставка подставляется по программе «Семейная ипотека», при необходимости поправьте её вручную.</p>
+
+        <div class="field">
+          <div class="field-head">
+            <label class="field-label" for="f-price">Стоимость дома</label>
+            <span class="field-note" id="price-out">6 500 000 ₽</span>
+          </div>
+          <div class="field-row">
+            <input type="range" id="f-price" min="2000000" max="15000000" step="100000" value="6500000" aria-label="Стоимость дома">
+          </div>
+          <div class="scale"><span>2 млн</span><span>15 млн</span></div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label class="field-label" for="f-down">Первоначальный взнос</label>
+            <span class="field-note" id="down-out">1 300 000 ₽ · 20%</span>
+          </div>
+          <div class="field-row">
+            <input type="range" id="f-down" min="0" max="80" step="1" value="20" aria-label="Первоначальный взнос, процентов">
+          </div>
+          <div class="scale"><span>0%</span><span>80%</span></div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <label class="field-label" for="f-term">Срок кредита</label>
+            <span class="field-note" id="term-out">30 лет</span>
+          </div>
+          <div class="field-row">
+            <input type="range" id="f-term" min="3" max="30" step="1" value="30" aria-label="Срок кредита, лет">
+          </div>
+          <div class="scale"><span>3 года</span><span>30 лет</span></div>
+        </div>
+
+        <div class="field">
+          <div class="field-head">
+            <span class="field-label">Количество детей</span>
+          </div>
+          <div class="segments" role="group" aria-label="Количество детей">
+            <button type="button" data-kids="0" aria-pressed="false">Нет</button>
+            <button type="button" data-kids="1" aria-pressed="false">1</button>
+            <button type="button" data-kids="2" aria-pressed="true">2</button>
+            <button type="button" data-kids="3" aria-pressed="false">3+</button>
+          </div>
+          <p class="kids-hint" id="kids-hint">Семейная ипотека: действует ставка <b>6%</b>. С 2027 года для семьи с двумя детьми ставка сохранится.</p>
+        </div>
+
+        <div class="field" style="margin-bottom:4px">
+          <div class="field-head">
+            <label class="field-label" for="f-rate">Ставка, % годовых</label>
+            <span class="chip" id="rate-chip" hidden>Семейная ипотека · 6%</span>
+          </div>
+          <div class="rate-line">
+            <input type="text" id="f-rate" inputmode="decimal" value="6" aria-label="Ставка, процентов годовых">
+            <span class="field-note" style="font-size:13px">Можно ввести свою — например, ставку вашего банка</span>
+          </div>
+        </div>
+      </div>
+
+      <aside class="result" aria-live="polite">
+        <p class="result-label">Ежемесячный платёж</p>
+        <p class="payment" id="r-payment">31 177 ₽</p>
+        <p class="payment-note">по ставке <span id="r-rate">6%</span> · аннуитет</p>
+
+        <dl class="dossier">
+          <div><dt>Сумма кредита</dt><dd id="r-loan">5 200 000 ₽</dd></div>
+          <div><dt>Первоначальный взнос</dt><dd id="r-down">1 300 000 ₽</dd></div>
+          <div><dt>Переплата за срок</dt><dd id="r-over">6 023 586 ₽</dd></div>
+          <div><dt>Рекомендуемый доход</dt><dd id="r-income">77 942 ₽</dd></div>
+        </dl>
+
+        <div class="compare" id="compare" hidden>
+          <div class="compare-cell now">
+            <div class="t">Сейчас · до 2027</div>
+            <div class="v" id="r-now">31 177 ₽</div>
+          </div>
+          <div class="compare-cell after">
+            <div class="t">После 2027</div>
+            <div class="v" id="r-after">31 177 ₽</div>
+          </div>
+        </div>
+        <p class="save" id="r-save" hidden>Для вашей семьи платёж <b>не изменится</b> — условия сохраняются, но программа станет строже по структуре.</p>
+
+        <div class="cta">
+          <a class="btn" href="tel:+78464361010">Заказать звонок</a>
+          <a class="btn-ghost" href="#steps">Как оформить →</a>
+        </div>
+        <p class="disclaimer">Расчёт предварительный и не является офертой. Точные условия определяет банк при одобрении заявки.</p>
+      </aside>
+
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="rates">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Ставки по количеству детей</h2>
+      <p>Сейчас «Семейная ипотека» даёт 6% семьям с одним ребёнком и больше. С 2027 года ставка станет зависеть от количества детей — сравните, как изменится платёж.</p>
+    </div>
+    <div class="rate-table-wrap">
+      <table class="rate-table">
+        <thead>
+          <tr><th>Дети в семье</th><th>Ставка сейчас</th><th>Ставка с 2027 года</th><th>Что это значит</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1 ребёнок</td>
+            <td class="rate-now"><b>6%</b></td>
+            <td class="rate-2027"><b>10–12%</b></td>
+            <td><span class="badge warn">Выгоднее оформить до 2027</span></td>
+          </tr>
+          <tr>
+            <td>2 ребёнка</td>
+            <td class="rate-now"><b>6%</b></td>
+            <td class="rate-2027"><b>6%</b></td>
+            <td><span class="badge">Условия сохраняются</span></td>
+          </tr>
+          <tr>
+            <td>3 и более</td>
+            <td class="rate-now"><b>6%</b></td>
+            <td class="rate-2027"><b>4%</b></td>
+            <td><span class="badge">С 2027 — ещё выгоднее</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="rules-2027">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Что изменится с 2027 года</h2>
+      <p>Программа «Семейная ипотека» станет строже по структуре, но для многодетных семей — заметно выгоднее по ставке.</p>
+    </div>
+    <ul class="rules">
+      <li>
+        <div class="r-title"><span class="r-ico">1</span>Одна семейная ипотека на семью</div>
+        Повторно воспользоваться программой не получится — вторую семейную ипотеку банк не одобрит.
+      </li>
+      <li>
+        <div class="r-title"><span class="r-ico">2</span>Оба супруга — созаемщики</div>
+        Требование станет обязательным: доходы семьи учитываются вместе, но и обязательства — общие.
+      </li>
+      <li>
+        <div class="r-title"><span class="r-ico">+</span>Родственники как созаемщики</div>
+        При необходимости разрешат привлекать родственников дополнительными созаемщиками, чтобы добрать доход.
+      </li>
+      <li>
+        <div class="r-title"><span class="r-ico">↺</span>Выгодное рефинансирование «комбо»</div>
+        Появится возможность выгоднее рефинансировать комбинированные кредиты с высокой базовой ставкой.
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="section alt" id="steps">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Оформление — в три шага</h2>
+      <p>Дуплексы в Саушкин Парке полностью подходят под программу семейной ипотеки. Менеджер сопровождает заявку до одобрения банка.</p>
+    </div>
+    <ol class="steps">
+      <li>
+        <h3>Выберите дом</h3>
+        <p>Готовые дуплексы 147 м² на участках 4 сотки — можно приехать и посмотреть дом вживую, он уже построен.</p>
+      </li>
+      <li>
+        <h3>Подберите условия</h3>
+        <p>Считаете платёж в калькуляторе, отправляете заявку — менеджер помогает собрать документы и выбрать банк.</p>
+      </li>
+      <li>
+        <h3>Заключаете сделку</h3>
+        <p>Банк одобряет ипотеку, вы подписываете договор — и сразу заселяетесь: дома введены в эксплуатацию.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap final-in">
+    <h2>Успейте оформить до изменения условий</h2>
+    <p>Период до конца 2026 года — окно возможностей: ставка для большинства семей остаётся 6%, а дальше условия программы меняются. Менеджер поможет рассчитать точный платёж по вашему дому.</p>
+    <a class="phone" href="tel:+78464361010">8 (8464) 36-10-10</a><br>
+    <a class="btn" href="#calc">Рассчитать платёж</a>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-in">
+    <a class="logo" href="#top">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M4 11.5 12 4l8 7.5" stroke="#1c2410" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M6.5 11v8h11v-8" stroke="#1c2410" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      САУШКИН ПАРК
+    </a>
+    <span>Коттеджный посёлок · Сызрань</span>
+    <a href="tel:+78464361010">8 (8464) 36-10-10</a>
+    <span>Расчёты носят информационный характер и не являются публичной офертой</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  var priceEl = document.getElementById("f-price");
+  var downEl  = document.getElementById("f-down");
+  var termEl  = document.getElementById("f-term");
+  var rateEl  = document.getElementById("f-rate");
+  var kidsBtns = Array.prototype.slice.call(document.querySelectorAll(".segments button"));
+
+  var priceOut = document.getElementById("price-out");
+  var downOut  = document.getElementById("down-out");
+  var termOut  = document.getElementById("term-out");
+  var kidsHint = document.getElementById("kids-hint");
+  var rateChip = document.getElementById("rate-chip");
+
+  var rPayment = document.getElementById("r-payment");
+  var rRate    = document.getElementById("r-rate");
+  var rLoan    = document.getElementById("r-loan");
+  var rDown    = document.getElementById("r-down");
+  var rOver    = document.getElementById("r-over");
+  var rIncome  = document.getElementById("r-income");
+  var rNow     = document.getElementById("r-now");
+  var rAfter   = document.getElementById("r-after");
+  var rSave    = document.getElementById("r-save");
+  var compare  = document.getElementById("compare");
+
+  // Ставки семейной ипотеки: сейчас и по правилам 2027 года (для 1 ребёнка берём верх планировавшихся 10–12% → 12%)
+  var RATE_NOW = 6;
+  var RATE_2027 = { 0: null, 1: 12, 2: 6, 3: 4 };
+  var KIDS = 2;            // выбранный сегмент детей
+  var rateCustom = false;  // пользователь вручную поменял ставку
+
+  function fmt(n){
+    return Math.round(n).toLocaleString("ru-RU") + " ₽";
+  }
+  function pluralYears(n){
+    var forms = ["год","года","лет"];
+    var n100 = n % 100, n10 = n % 10;
+    if (n100 >= 11 && n100 <= 14) return forms[2];
+    if (n10 === 1) return forms[0];
+    if (n10 >= 2 && n10 <= 4) return forms[1];
+    return forms[2];
+  }
+  function annuity(loan, ratePct, years){
+    var i = ratePct / 100 / 12;
+    var n = years * 12;
+    if (loan <= 0) return 0;
+    if (i <= 0) return loan / n;
+    var k = Math.pow(1 + i, n);
+    return loan * i * k / (k - 1);
+  }
+  function parseRate(v){
+    var x = parseFloat(String(v).replace(",", "."));
+    if (isNaN(x) || x <= 0) return null;
+    return Math.min(x, 50);
+  }
+
+  function update(){
+    var price = parseInt(priceEl.value, 10);
+    var downPct = parseInt(downEl.value, 10);
+    var years = parseInt(termEl.value, 10);
+    var down = price * downPct / 100;
+    var loan = Math.max(price - down, 0);
+    var rate = parseRate(rateEl.value);
+
+    priceOut.textContent = fmt(price);
+    downOut.textContent = fmt(down) + " · " + downPct + "%";
+    termOut.textContent = years + " " + pluralYears(years);
+
+    // Ставка по сегменту детей, пока пользователь не правил поле вручную
+    if (!rateCustom && document.activeElement !== rateEl){
+      rateEl.value = RATE_NOW;
+      rate = RATE_NOW;
+    }
+    if (rate === null){ rate = RATE_NOW; }
+
+    var chipOn = !rateCustom || rate === RATE_NOW;
+    rateChip.hidden = !chipOn;
+    rateChip.textContent = "Семейная ипотека · " + (rateCustom ? rate : RATE_NOW) + "%";
+
+    var pay = annuity(loan, rate, years);
+    rPayment.textContent = fmt(pay);
+    rRate.textContent = (rate === Math.round(rate) ? rate : rate.toFixed(1)) + "%";
+    rLoan.textContent = fmt(loan);
+    rDown.textContent = fmt(down);
+
+    var total = pay * years * 12;
+    rOver.textContent = fmt(Math.max(total - loan, 0));
+    rIncome.textContent = fmt(pay * 2.5);
+
+    // Сравнение «сейчас vs 2027»
+    var after = RATE_2027[KIDS];
+    if (after !== null && !rateCustom){
+      compare.hidden = false;
+      var payNow = annuity(loan, RATE_NOW, years);
+      var payAfter = annuity(loan, after, years);
+      rNow.textContent = fmt(payNow);
+      rAfter.textContent = fmt(payAfter);
+      if (payAfter > payNow){
+        rSave.hidden = false;
+        rSave.innerHTML = "Если оформить сейчас, а не после 2027 года, вы <b>сэкономите " +
+          fmt((payAfter - payNow) * years * 12) + "</b> за весь срок (" +
+          fmt(payAfter - payNow) + " в месяц).";
+      } else if (payAfter < payNow){
+        rSave.hidden = false;
+        rSave.innerHTML = "С 2027 года для вашей семьи ставка будет ниже — но за оставшиеся до 2027 годы вы всё равно платите по 6%, так что <b>выгоднее не откладывать</b> покупку.";
+      } else {
+        rSave.hidden = false;
+        rSave.innerHTML = "Для вашей семьи платёж <b>не изменится</b> — условия сохраняются, но программа станет строже по структуре.";
+      }
+    } else if (rateCustom){
+      compare.hidden = false;
+      var payCustom = annuity(loan, rate, years);
+      var payNow2 = annuity(loan, RATE_NOW, years);
+      rNow.textContent = fmt(payNow2);
+      rAfter.textContent = fmt(payCustom);
+      rSave.hidden = false;
+      rSave.innerHTML = "Слева — платёж по семейной ипотеке под 6%, справа — по вашей ставке <b>" + rate + "%</b>.";
+    } else {
+      compare.hidden = true;
+      rSave.hidden = true;
+    }
+  }
+
+  var HINTS = {
+    0: "Без детей семейная ипотека недоступна — вам подойдёт ипотека с господдержкой или рыночная. С 2027 года правила программы не изменят эту ситуацию.",
+    1: "Семейная ипотека: сейчас действует ставка <b>6%</b>. С 2027 года для семей с одним ребёнком — <b>10–12%</b>: оформляйте до конца 2026 года.",
+    2: "Семейная ипотека: действует ставка <b>6%</b>. С 2027 года для семьи с двумя детьми ставка <b>сохранится</b>.",
+    3: "Семейная ипотека: сейчас действует ставка <b>6%</b>. С 2027 года для семей с тремя и более детьми — <b>около 4%</b>."
+  };
+
+  kidsBtns.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      kidsBtns.forEach(function(b){ b.setAttribute("aria-pressed", "false"); });
+      btn.setAttribute("aria-pressed", "true");
+      KIDS = parseInt(btn.dataset.kids, 10);
+      kidsHint.innerHTML = HINTS[KIDS];
+      if (!rateCustom){
+        rateEl.value = RATE_NOW;
+      }
+      update();
+    });
+  });
+
+  [priceEl, downEl, termEl].forEach(function(el){
+    el.addEventListener("input", update);
+  });
+
+  rateEl.addEventListener("input", function(){
+    rateCustom = parseRate(rateEl.value) !== null && parseRate(rateEl.value) !== RATE_NOW;
+    update();
+  });
+  rateEl.addEventListener("blur", function(){
+    var r = parseRate(rateEl.value);
+    rateEl.value = r === null ? RATE_NOW : r;
+    if (r === null){ rateCustom = false; }
+    update();
+  });
+
+  update();
+})();
+</script>
